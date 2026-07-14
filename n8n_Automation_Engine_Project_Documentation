@@ -1,0 +1,47 @@
+## n8n Automation Engine Project Documentation
+This repository houses the source configuration for an advanced, event-driven AI workflow engineered in n8n. The system orchestrates instant communication, semantic information retrieval, email log processing, and real-time data lookups by interfacing a Telegram Chatbot directly with foundational Large Language Models (LLMs) and integrated enterprise data tools.
+------------------------------
+## ⚙️ System Workflow Architecture
+The automation is built upon a modular, hub-and-spoke multi-agent framework where the central brain processes text inputs asynchronously and routes intents dynamically to secondary utility connections.
+
+[Telegram Trigger] ────> [ AI Agent ] ────> [Telegram Send Message]
+                             │
+       ┌──────────────┬──────┴──────┬──────────────┐
+       ▼              ▼             ▼              ▼
+[Gemini Chat]  [Simple Memory]   [Gmail]    [Google Sheets] / [Tavily Search]
+
+## 1. Inbound Event Trigger (Telegram Trigger Node)
+
+* Mechanic: Operates as a live webhook listener (Updates: message).
+* Execution: Fires instantly whenever an end-user submits a message, query, or command to the linked Telegram bot.
+* Payload: Captures the raw metadata, including the sender’s user schema and the target string {{ $json.message.text }}.
+
+## 2. Central Orchestration Brain (AI Agent Node)
+
+* Mechanic: Functions as an advanced agent core linked directly to sub-components.
+* Contextual Cognition: Backed by Google Gemini Chat Model for natural language understanding and strategic planning.
+* State Persistence (Simple Memory Node): Holds multi-turn conversation logs, enabling the AI to retain previous context during chat sessions.
+* Dynamic Tool Routing: Evaluates user intent to determine whether to resolve queries locally, fetch emails, pull spreadsheet rows, or execute live web searches.
+
+## 3. Integrated Tool Ecosystem (Sub-Nodes)
+
+* Gmail Integration (Get many messages): Automatically queries personal or business inbox logs. It allows the agent to fetch, read, filter, and summarize unread updates or targeted email threads on command.
+* Google Sheets Integration (Get row(s)): Connects directly to the live response spreadsheet. Whenever a new participant populates the online survey form, the rows update instantly. The AI queries this dataset to calculate statistics, deliver summaries, and provide immediate performance feedback upon text request.
+* Tavily Search Integration (Search in Tavily): Operates as the agent's live browser. When a user requests external, current data (e.g., market trends, regional news, or global updates), Tavily executes targeted web scraping optimized for LLM readability.
+
+## 4. Outbound Response Loop (Send a text message Node)
+
+* Mechanic: Collects the processed structural response from the AI Agent node.
+* Execution: Dispatches the refined output directly back into the user’s Telegram chat thread as clean, formatted text.
+
+------------------------------
+## 📈 Business & Automation Impact
+Deploying this automated layer removes operational frictions by creating a unified command center directly inside a mobile chat interface.
+
+* Continuous Survey Synchronization: Eliminates manual auditing of spreadsheet records. As soon as the survey form is updated, data changes are globally accessible through simple text commands.
+* Contextual Information Retrieval: Merges internal private data silos (Gmail logs, Survey Sheets) with public internet data via Tavily. The AI synthesizes these data streams into a single comprehensive answer.
+* Frictionless Reporting: Reduces hours spent compiling weekly feedback metrics down to a fraction of a second. Users receive live analytics regarding data-driven decision-making tools and operational performance via short text interactions.
+
+
+ link= https://blaisekhan.app.n8n.cloud/workflow/ChwwdmQybz1NaW33
+

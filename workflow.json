@@ -1,0 +1,261 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "e8b1a290-ad41-421a-8496-eb46a1e5f5d8",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -336,
+        16
+      ],
+      "webhookId": "8b50c8c1-291a-4131-b688-1df25825816e",
+      "credentials": {
+        "telegramApi": {
+          "id": "U5edjanejZPGMl5U",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant prompt to me. You also have access to my Gmail  and \nfrom google sheet, impact of data-driven decision-making tools on financial reporting accuracy in Cameroon. Use it whenever the user asks for survey statistics, summaries, or specific feedback from Cameroon. Also, You are a helpful assistant. If the user asks about the latest news or external events, use the Tavily search tool to find live information"
+        }
+      },
+      "id": "692ff2bf-4f3c-4d1e-8139-6f852d365568",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "dfa64fd8-984e-487b-9470-8f0be13ba89f",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -112,
+        240
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0ojcliLviRfeZtVj",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6972956697",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        16
+      ],
+      "id": "391f4722-62bc-41d2-b43c-0680f09846d2",
+      "name": "Send a text message",
+      "webhookId": "220c88ee-a534-4e22-b74d-f254c7b02341",
+      "credentials": {
+        "telegramApi": {
+          "id": "U5edjanejZPGMl5U",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "f8a6ad7f-fa44-4f35-b9bb-05064a92aa26",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        240
+      ],
+      "id": "107ae84e-d6f2-4979-8929-1be78cc553fa",
+      "name": "Get many messages in Gmail",
+      "webhookId": "d7a4c48f-2d4e-4fa5-837a-02c6183ae9b3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rPwHrOmWcxI5jJW9",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to read the spreadsheet containing survey responses on the impact of data-driven decision-making tools on financial reporting accuracy in Cameroon. Use it whenever the user asks for survey statistics, summaries, or specific feedback from Cameroon",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1RICuoOrlLCUNGKPgGHT_ongMTy-L0dJP6OXDq2Ra6yo/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 459105095,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RICuoOrlLCUNGKPgGHT_ongMTy-L0dJP6OXDq2Ra6yo/edit#gid=459105095"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        368
+      ],
+      "id": "f85c3d2f-9608-477a-80b7-730487768ded",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aMWyLwQcZodFCKTA",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 1,
+      "position": [
+        288,
+        368
+      ],
+      "id": "3f786b34-8b94-48fa-ac3f-c3e103dc9c0d",
+      "name": "Search in Tavily",
+      "credentials": {
+        "tavilyApi": {
+          "id": "FfDKXQwWdhPwabI4",
+          "name": "Tavily account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7958923d25b1463147902666c127bd5abf3eb022b0aa2007365ca77c1ed926a"
+  }
+}
