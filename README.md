@@ -1,12 +1,3 @@
-Here is a complete, copy-and-paste README.md file for your GitHub repository. It contains markdown styling, code syntax highlighting, and an automated project layout that is ready for production deployment.
-## How to use this:
-
-   1. Create a file named README.md in your local project folder.
-   2. Copy the text block below and paste it into the file.
-   3. Commit and push it to your GitHub repository.
-
-------------------------------
-
 # 🤖 n8n Automated AI Assistant Workspace
 An event-driven, multi-agent AI automation system built in n8n. This workspace bridges a **Telegram Bot** interface with the **Google Gemini Pro** LLM to orchestrate automatic data retrieval across business operations, live survey analytics, email logs, and real-time web scraping.
 ---## 🚀 Core Features & Capabilities*   **📊 Live Survey Analytics**: Interoperates directly with a Google Sheets matrix tracking survey responses (e.g., data-driven decision-making tools and financial reporting accuracy in Cameroon). The AI queries rows on demand to calculate instantly updated statistics and trend reports.*   **📩 Deep Inbox Search**: Integrates natively with Gmail to query, analyze, filter, and summarize incoming emails directly inside the chat screen.*   **🌐 Real-Time Web Grounding**: Leverages Tavily Search to execute live, optimized web scrapings, bypassing stale LLM training cutoffs to retrieve global updates, local news, or reference documentations.*   **🧠 Persistent Conversation Context**: Features an active memory core layer allowing the user to have natural, multi-turn follow-up conversations without losing context.
@@ -97,7 +88,3 @@ GEMINI_API_KEY=your_google_gemini_api_key
 2. Paste it directly onto your canvas interface inside your cloud environment.
 3. Authenticate credentials for your **Google Gemini, Gmail, Google Sheets, Tavily, and Telegram** integrations.
 4. Click **Publish** to put the automation into full active production.
-
-------------------------------
-Let me know if you would like to include a section on how to configure specific parameters or if you need to generate any further documentation metrics before your push!
-

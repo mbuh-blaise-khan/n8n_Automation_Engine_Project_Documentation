@@ -28,7 +28,7 @@
         "promptType": "define",
         "text": "={{ $json.message.text }}",
         "options": {
-          "systemMessage": "You are a helpful assistant prompt to me. You also have access to my Gmail  and \nfrom google sheet, impact of data-driven decision-making tools on financial reporting accuracy in Cameroon. Use it whenever the user asks for survey statistics, summaries, or specific feedback from Cameroon. Also, You are a helpful assistant. If the user asks about the latest news or external events, use the Tavily search tool to find live information"
+          "systemMessage": "You are a helpful assistant prompt to me. You also have access to my Gmail and \nfrom google sheet, impact of data-driven decision-making tools on financial reporting accuracy in Cameroon. Use it whenever the user asks for survey statistics, summaries, or specific feedback from Cameroon. Also, You are a helpful assistant. If the user asks about the latest news or external events, use the Tavily search tool to find live information"
         }
       },
       "id": "692ff2bf-4f3c-4d1e-8139-6f852d365568",
@@ -62,7 +62,7 @@
     },
     {
       "parameters": {
-        "chatId": "6972956697",
+        "chatId": "={{ $json.message.chat.id }}",
         "text": "={{ $json.output }}",
         "additionalFields": {
           "appendAttribution": false
@@ -126,7 +126,7 @@
         "toolDescription": "Use this tool to read the spreadsheet containing survey responses on the impact of data-driven decision-making tools on financial reporting accuracy in Cameroon. Use it whenever the user asks for survey statistics, summaries, or specific feedback from Cameroon",
         "documentId": {
           "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/1RICuoOrlLCUNGKPgGHT_ongMTy-L0dJP6OXDq2Ra6yo/edit?usp=sharing",
+          "value": "https://google.com",
           "mode": "url"
         },
         "sheetName": {
@@ -134,7 +134,7 @@
           "value": 459105095,
           "mode": "list",
           "cachedResultName": "Form Responses 1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RICuoOrlLCUNGKPgGHT_ongMTy-L0dJP6OXDq2Ra6yo/edit#gid=459105095"
+          "cachedResultUrl": "https://google.com"
         },
         "options": {}
       },
